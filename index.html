@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thara Digital Press — Kumbakonam's Wedding & Print Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5C1220;
+    --maroon-deep:#3A0B14;
+    --gold:#C89B3C;
+    --gold-light:#E7C879;
+    --ivory:#F7EFE1;
+    --charcoal:#1B1210;
+    --vermillion:#B8402F;
+    --line: rgba(200,155,60,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--charcoal);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+  }
+  .script{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:600;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--vermillion);
+    font-weight:600;
+  }
+
+  /* ---------- ornate frame signature ---------- */
+  .ornate-frame{
+    position:relative;
+    padding:14px;
+    background:linear-gradient(135deg,var(--charcoal),#0f0908);
+    box-shadow:0 18px 40px rgba(20,10,8,0.35);
+  }
+  .ornate-frame::before{
+    content:'';
+    position:absolute;
+    inset:6px;
+    border:1.5px solid var(--gold);
+    pointer-events:none;
+  }
+  .ornate-frame .inner{
+    overflow:hidden;
+    position:relative;
+  }
+  .ornate-frame .inner img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .ornate-frame:hover .inner img{transform:scale(1.06);}
+  .corner{
+    position:absolute;width:22px;height:22px;
+    border:2px solid var(--gold-light);
+  }
+  .corner.tl{top:2px;left:2px;border-right:none;border-bottom:none;}
+  .corner.tr{top:2px;right:2px;border-left:none;border-bottom:none;}
+  .corner.bl{bottom:2px;left:2px;border-right:none;border-top:none;}
+  .corner.br{bottom:2px;right:2px;border-left:none;border-top:none;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(247,239,225,0.98);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo .mark{
+    width:46px;height:46px;flex-shrink:0;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo .mark svg{width:100%;height:100%;}
+  .logo .name{
+    font-family:'Cormorant Garamond',serif;font-weight:700;
+    font-size:21px;line-height:1;color:var(--maroon-deep);
+  }
+  .logo .name small{
+    display:block;font-family:'Poppins',sans-serif;font-weight:400;
+    font-size:9px;letter-spacing:2.5px;color:var(--vermillion);
+    margin-top:3px;text-transform:uppercase;
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:13.5px;font-weight:500;color:var(--charcoal);
+    position:relative;padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+    background:var(--vermillion);transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .call-btn{
+    background:var(--maroon);color:var(--ivory)!important;
+    padding:11px 22px;font-size:13px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--maroon);
+  }
+  .call-btn:hover{background:var(--maroon-deep);}
+  .menu-toggle{display:none;background:none;border:none;font-size:24px;color:var(--maroon-deep);cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:150px 0 90px;
+    position:relative;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(200,155,60,0.14), transparent 45%),
+      var(--ivory);
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .hero-copy .eyebrow{margin-bottom:18px;display:block;}
+  .hero-copy h1{
+    font-size:56px;line-height:1.06;color:var(--maroon-deep);
+    letter-spacing:0.3px;
+  }
+  .hero-copy h1 em{
+    font-style:italic;color:var(--vermillion);
+  }
+  .hero-copy p{
+    margin-top:22px;font-size:16px;line-height:1.75;color:#4a3a35;
+    max-width:460px;
+  }
+  .hero-cta{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--vermillion);color:var(--ivory);
+    padding:15px 30px;font-size:13.5px;font-weight:600;
+    letter-spacing:0.5px;display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--vermillion);transition:.25s;
+  }
+  .btn-primary:hover{background:#96301F;}
+  .btn-ghost{
+    padding:15px 30px;font-size:13.5px;font-weight:600;
+    border:1.5px solid var(--maroon-deep);color:var(--maroon-deep);
+    display:inline-flex;align-items:center;gap:10px;transition:.25s;
+  }
+  .btn-ghost:hover{background:var(--maroon-deep);color:var(--ivory);}
+  .hero-stats{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);}
+  .hero-stats div b{
+    font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--maroon-deep);display:block;
+  }
+  .hero-stats div span{font-size:11.5px;color:#6b5a53;letter-spacing:0.5px;}
+
+  .hero-visual{position:relative;height:520px;}
+  .hv-main{
+    position:absolute;top:0;right:0;width:66%;height:81%;z-index:3;
+  }
+  .hv-main .inner{height:100%;}
+  .hv-side{
+    position:absolute;bottom:0;left:0;width:48%;height:54%;z-index:4;
+  }
+  .hv-side .inner{height:100%;}
+  .hv-tag{
+    position:absolute;top:7%;left:0;background:var(--charcoal);color:var(--gold-light);
+    padding:12px 20px;font-size:12px;letter-spacing:1.5px;z-index:5;
+    border:1px solid var(--gold);
+    max-width:calc(34% - 10px);
+  }
+
+  /* ---------- section shared ---------- */
+  section{padding:100px 0;}
+  .sec-head{max-width:600px;margin-bottom:56px;}
+  .sec-head .eyebrow{margin-bottom:14px;display:block;}
+  .sec-head h2{font-size:42px;color:var(--maroon-deep);line-height:1.12;}
+  .sec-head p{margin-top:16px;color:#4a3a35;font-size:15px;line-height:1.7;}
+  .divider{
+    width:60px;height:2px;background:var(--vermillion);margin:18px 0;
+  }
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- services ---------- */
+  .services{background:var(--charcoal);color:var(--ivory);}
+  .services .sec-head h2{color:var(--ivory);}
+  .services .sec-head p{color:#c8b9ad;}
+  .svc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(200,155,60,0.25);
+    border:1px solid rgba(200,155,60,0.25);
+  }
+  .svc-card{
+    background:var(--charcoal);padding:36px 30px;
+    transition:.3s ease;
+  }
+  .svc-card:hover{background:#241713;}
+  .svc-num{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .svc-card h3{font-size:23px;color:var(--ivory);margin:14px 0 10px;font-weight:600;}
+  .svc-card p{font-size:13.5px;color:#a7988d;line-height:1.65;}
+
+  /* ---------- gallery ---------- */
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;}
+  .filter-btn{
+    padding:9px 18px;font-size:12.5px;font-weight:500;
+    border:1px solid var(--maroon-deep);color:var(--maroon-deep);
+    background:transparent;cursor:pointer;transition:.25s;
+  }
+  .filter-btn.active,.filter-btn:hover{background:var(--maroon-deep);color:var(--ivory);}
+  .masonry{
+    columns:3 260px;column-gap:22px;margin-top:44px;
+  }
+  .masonry .ornate-frame{
+    break-inside:avoid;margin-bottom:22px;display:block;
+  }
+  .masonry .cap{
+    margin-top:10px;font-size:12px;letter-spacing:1px;color:#7a6a62;text-transform:uppercase;
+  }
+  .g-item{display:none;}
+  .g-item.show{display:block;}
+
+  /* ---------- trust / rating ---------- */
+  .trust{background:var(--ivory);}
+  .trust .wrap{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;
+  }
+  .rating-card{
+    background:var(--maroon);color:var(--ivory);
+    padding:46px 40px;position:relative;
+  }
+  .rating-card .stars{color:var(--gold-light);font-size:20px;letter-spacing:4px;margin-bottom:14px;}
+  .rating-card .score{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1;}
+  .rating-card .score sub{font-size:20px;color:#d8c3a5;}
+  .rating-card .count{margin-top:8px;font-size:13px;color:#e3d3c1;letter-spacing:0.5px;}
+  .rating-card .quote{
+    margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;
+    font-size:17px;line-height:1.6;color:#f2e6d6;border-top:1px solid rgba(231,200,121,0.3);padding-top:22px;
+  }
+  .trust-points{display:flex;flex-direction:column;gap:26px;}
+  .tp{display:flex;gap:18px;align-items:flex-start;}
+  .tp .ic{
+    width:44px;height:44px;border:1px solid var(--gold);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:var(--maroon);
+    font-family:'Cormorant Garamond',serif;font-size:19px;
+  }
+  .tp h4{font-size:17px;color:var(--maroon-deep);margin-bottom:4px;font-weight:600;font-family:'Poppins',sans-serif;}
+  .tp p{font-size:13.5px;color:#5a4a44;line-height:1.6;}
+
+  /* ---------- process ---------- */
+  .process{background:#efe4d0;}
+  .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px;}
+  .proc-step{position:relative;padding-top:20px;border-top:2px solid var(--gold);}
+  .proc-step .pn{
+    font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--vermillion);letter-spacing:2px;
+  }
+  .proc-step h4{margin:12px 0 8px;font-size:19px;color:var(--maroon-deep);font-weight:600;font-family:'Poppins',sans-serif;}
+  .proc-step p{font-size:13.5px;color:#5a4a44;line-height:1.65;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--charcoal);color:var(--ivory);}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact .eyebrow{color:var(--gold-light);}
+  .contact h2{font-size:40px;color:var(--ivory);line-height:1.15;margin-bottom:22px;}
+  .c-row{
+    display:flex;gap:18px;padding:20px 0;border-bottom:1px solid rgba(231,200,121,0.18);
+  }
+  .c-row .ic{color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:20px;width:26px;}
+  .c-row h5{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#d8c3a5;margin-bottom:6px;}
+  .c-row p, .c-row a{font-size:15px;color:var(--ivory);line-height:1.6;}
+  .map-box{
+    border:1px solid rgba(231,200,121,0.3);padding:36px;
+    background:rgba(231,200,121,0.04);
+    display:flex;flex-direction:column;justify-content:space-between;height:100%;
+  }
+  .map-box h3{font-size:26px;color:var(--gold-light);margin-bottom:14px;}
+  .map-box p{font-size:14px;color:#c8b9ad;line-height:1.7;margin-bottom:26px;}
+  .map-visual{
+    height:220px;border:1px dashed rgba(231,200,121,0.4);
+    display:flex;align-items:center;justify-content:center;
+    color:#a7988d;font-size:13px;margin-bottom:26px;position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(200,155,60,0.05) 0 2px, transparent 2px 14px);
+  }
+  .map-pin{
+    width:14px;height:14px;background:var(--vermillion);border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);position:relative;
+  }
+  .map-pin::after{content:'';position:absolute;inset:3px;background:var(--charcoal);border-radius:50%;}
+
+  footer{
+    background:var(--maroon-deep);color:#d8c3a5;padding:36px 0;
+    text-align:center;font-size:12.5px;letter-spacing:0.5px;
+  }
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:58px;height:58px;background:#25D366;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  }
+  .wa-float svg{width:28px;height:28px;fill:#fff;}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{height:380px;margin-top:20px;}
+    .hero-copy h1{font-size:42px;}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .trust .wrap{grid-template-columns:1fr;}
+    .proc-grid{grid-template-columns:repeat(2,1fr);}
+    .contact .wrap{grid-template-columns:1fr;}
+    .masonry{columns:2 200px;}
+  }
+  @media(max-width:640px){
+    .nav-links{
+      position:fixed;top:0;left:0;right:0;bottom:0;
+      background:var(--charcoal);flex-direction:column;
+      align-items:flex-start;justify-content:center;
+      padding:40px 32px;
+      transform:translateX(100%);transition:.4s ease;gap:0;
+      z-index:150;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links::before{
+      content:'Menu';
+      font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:4px;
+      text-transform:uppercase;color:var(--vermillion);font-weight:600;
+      margin-bottom:22px;display:block;
+    }
+    .nav-links a{
+      color:var(--ivory);font-size:24px;font-family:'Cormorant Garamond',serif;
+      font-weight:600;width:100%;padding:16px 0;
+      border-bottom:1px solid rgba(231,200,121,0.18);
+      display:flex;align-items:baseline;gap:14px;
+    }
+    .nav-links a::before{
+      content:attr(data-n);
+      font-family:'Poppins',sans-serif;font-size:11px;color:var(--gold);
+      letter-spacing:1px;
+    }
+    .nav-links a::after{display:none;}
+    .nav-links .call-btn{
+      margin-top:26px;width:100%;justify-content:center;
+      background:var(--vermillion);border-color:var(--vermillion);
+      border-bottom:1px solid var(--vermillion);
+    }
+    .nav-links .call-btn::before{display:none;}
+    .nav-links .call-btn span{display:inline;font-family:'Poppins',sans-serif;font-size:14px;}
+    .menu-toggle.open{
+      position:fixed;top:22px;right:28px;z-index:160;color:var(--gold-light);
+    }
+    .menu-toggle{display:block;}
+    .call-btn span{display:none;}
+    .hero{padding:120px 0 60px;}
+    .hero-visual{height:340px;}
+    .hv-tag{top:5%;font-size:11px;padding:9px 14px;max-width:calc(34% - 6px);}
+    .hero-copy h1{font-size:34px;}
+    .hero-stats{gap:22px;flex-wrap:wrap;}
+    .sec-head h2{font-size:30px;}
+    .svc-grid{grid-template-columns:1fr;}
+    .proc-grid{grid-template-columns:1fr;}
+    .masonry{columns:1 100%;}
+    .gallery-head{flex-direction:column;align-items:flex-start;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="23" cy="23" r="20.5" fill="#3A0B14" stroke="#C89B3C" stroke-width="1.4"/>
+          <circle cx="23" cy="23" r="16" fill="none" stroke="#C89B3C" stroke-width="0.6" opacity="0.55"/>
+          <line x1="23" y1="1.5" x2="23" y2="8" stroke="#C89B3C" stroke-width="1"/>
+          <line x1="23" y1="38" x2="23" y2="44.5" stroke="#C89B3C" stroke-width="1"/>
+          <line x1="1.5" y1="23" x2="8" y2="23" stroke="#C89B3C" stroke-width="1"/>
+          <line x1="38" y1="23" x2="44.5" y2="23" stroke="#C89B3C" stroke-width="1"/>
+          <text x="23" y="31.5" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="700" font-size="23" fill="#E7C879">T</text>
+        </svg>
+      </div>
+      <div class="name">Thara Digital Press<small>Kumbakonam · Est. Print Studio</small></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#services" data-n="01">Services</a>
+      <a href="#gallery" data-n="02">Gallery</a>
+      <a href="#reviews" data-n="03">Reviews</a>
+      <a href="#contact" data-n="04">Visit Us</a>
+      <a class="call-btn" href="tel:+918344967679">☎ <span>083449 67679</span></a>
+    </div>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Wedding · Birthday · Portrait Printing</span>
+      <h1>Every celebration, <em>framed</em> to be remembered.</h1>
+      <p>From wedding invitation posters to family portraits and festival flexes — Thara Digital Press has been Kumbakonam's trusted print studio for weddings, birthdays and business printing, finished with the care of a keepsake.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="tel:+918344967679">Call to Order →</a>
+        <a class="btn-ghost" href="#gallery">View Our Work</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>5.0</b><span>Google Rating</span></div>
+        <div><b>105+</b><span>Happy Customers</span></div>
+        <div><b>12+</b><span>Print Services</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-tag">Freshly Printed</div>
+      <div class="ornate-frame hv-main">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="inner"><img src="images/wedding-poster-janakiraman.jpg" alt="Wedding poster print by Thara Digital Press"></div>
+      </div>
+      <div class="ornate-frame hv-side">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="inner"><img src="images/family-portrait.jpg" alt="Framed family portrait print"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What We Print</span>
+      <h2>One studio, every occasion.</h2>
+      <p>Wedding season or work deadline — walk in with your photos, walk out with prints that feel finished, not just printed.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal"><div class="svc-num">01</div><h3>Wedding Posters</h3><p>Framed marriage invitation posters with garland art, temple backdrops and full family collage layouts.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">02</div><h3>Birthday Banners</h3><p>Photo-collage birthday posters and flex banners, from first birthdays to milestone celebrations.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">03</div><h3>Digital Printing</h3><p>High-resolution digital prints for portraits, event photos and personal keepsakes, ready same day.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">04</div><h3>Flex Printing</h3><p>Large-format flex banners for functions, shop openings and street celebrations, built to last outdoors.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">05</div><h3>Visiting Cards</h3><p>Business and personal visiting cards, printed and finished with a premium hand-feel.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">06</div><h3>Offset & Book Printing</h3><p>Bulk offset runs and bound book printing for invitations, souvenirs and publications.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">07</div><h3>Calendar Printing</h3><p>Custom family and business calendars, designed and printed in-house every year-end.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">08</div><h3>ID Card Printing</h3><p>Durable laminated ID cards for schools, businesses and institutions.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">09</div><h3>Acrylic & Graphic Printing</h3><p>Acrylic photo panels and custom graphic prints for a more permanent display.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow">Recent Work</span>
+        <h2>Straight from our print counter.</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-f="all">All</button>
+        <button class="filter-btn" data-f="wedding">Weddings</button>
+        <button class="filter-btn" data-f="birthday">Birthdays</button>
+        <button class="filter-btn" data-f="portrait">Portraits</button>
+      </div>
+    </div>
+
+    <div class="masonry">
+      <div class="g-item show" data-c="wedding">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/wedding-poster-amirtharaj.jpg" alt="Wedding poster print — temple backdrop design"></div>
+        </div>
+        <div class="cap">Wedding Poster · Temple Backdrop</div>
+      </div>
+
+      <div class="g-item show" data-c="portrait">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/couple-sepia.jpg" alt="Sepia toned pre-wedding couple portrait print"></div>
+        </div>
+        <div class="cap">Portrait Print · Sepia Finish</div>
+      </div>
+
+      <div class="g-item show" data-c="birthday">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/birthday-poster-baby.jpg" alt="Baby first birthday collage poster print"></div>
+        </div>
+        <div class="cap">Birthday Collage Poster</div>
+      </div>
+
+      <div class="g-item show" data-c="portrait">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/bride-groom-red-saree.jpg" alt="Wedding couple portrait in red saree, framed print"></div>
+        </div>
+        <div class="cap">Wedding Portrait Frame</div>
+      </div>
+
+      <div class="g-item show" data-c="wedding">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/wedding-poster-saranya.jpg" alt="Wide wedding announcement poster with friends collage"></div>
+        </div>
+        <div class="cap">Wedding Announcement Poster</div>
+      </div>
+
+      <div class="g-item show" data-c="portrait">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/family-portrait.jpg" alt="Studio family portrait print"></div>
+        </div>
+        <div class="cap">Family Portrait · Studio Finish</div>
+      </div>
+
+      <div class="g-item show" data-c="birthday">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/birthday-poster-sakthivel.jpg" alt="Birthday poster print with friends photos"></div>
+        </div>
+        <div class="cap">Birthday Poster · Friends Edition</div>
+      </div>
+
+      <div class="g-item show" data-c="portrait">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/kerala-bride-groom.jpg" alt="Traditional bride and groom portrait print"></div>
+        </div>
+        <div class="cap">Traditional Portrait Frame</div>
+      </div>
+
+      <div class="g-item show" data-c="portrait">
+        <div class="ornate-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="inner"><img src="images/baby-frame.jpg" alt="Baby portrait framed print"></div>
+        </div>
+        <div class="cap">Baby Portrait Frame</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="reviews">
+  <div class="wrap">
+    <div class="rating-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="score">5.0<sub>/5</sub></div>
+      <div class="count">Based on 105 Google ratings</div>
+      <div class="quote">"A one-stop printing destination — from wedding posters to visiting cards, handled with real care."</div>
+    </div>
+    <div class="trust-points">
+      <div class="tp reveal">
+        <div class="ic">✦</div>
+        <div><h4>Open All Week</h4><p>9:30 AM – 10:00 PM, seven days a week — including festival and wedding season rush hours.</p></div>
+      </div>
+      <div class="tp reveal">
+        <div class="ic">✎</div>
+        <div><h4>Designed In-House</h4><p>Every poster and frame is composed by our own designers, not a generic template — your photos, your story.</p></div>
+      </div>
+      <div class="tp reveal">
+        <div class="ic">⌂</div>
+        <div><h4>Easy to Find</h4><p>Located behind Kamarajar Silai, near Palakarai Bridge, in the heart of Anna Nagar, Kumbakonam.</p></div>
+      </div>
+      <div class="tp reveal">
+        <div class="ic">⌘</div>
+        <div><h4>All Formats Handled</h4><p>Digital, flex, offset and acrylic — small personal orders to bulk commercial print runs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>From your photos to a finished frame.</h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="pn">STEP 01</div><h4>Share Your Photos</h4><p>Bring or send your photos and event details — in person or over WhatsApp.</p></div>
+      <div class="proc-step reveal"><div class="pn">STEP 02</div><h4>We Design</h4><p>Our team composes the poster or layout, and shares a proof for your approval.</p></div>
+      <div class="proc-step reveal"><div class="pn">STEP 03</div><h4>We Print</h4><p>Approved designs go straight to print on the format and paper you choose.</p></div>
+      <div class="proc-step reveal"><div class="pn">STEP 04</div><h4>Frame & Collect</h4><p>Pick up ready-to-hang, framed and finished — or have it delivered locally.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Visit The Studio</span>
+      <h2>Come see your ideas take shape.</h2>
+      <div class="c-row"><div class="ic">⌂</div><div><h5>Address</h5><p>First Floor, Arul Jothi Building, Kamarajar Silai Back Side, Palakarai Bridge, Swaminatha Nagar, Anna Nagar, Kumbakonam, Tamil Nadu 612001</p></div></div>
+      <div class="c-row"><div class="ic">☎</div><div><h5>Phone</h5><a href="tel:+918344967679">083449 67679</a></div></div>
+      <div class="c-row"><div class="ic">◷</div><div><h5>Hours</h5><p>9:30 AM – 10:00 PM · Open Every Day</p></div></div>
+    </div>
+    <div class="map-box">
+      <div>
+        <h3>Find Us</h3>
+        <p>Just behind Kamarajar Silai, near Palakarai Bridge — a short walk from Anna Nagar's main road.</p>
+        <div class="map-visual"><div class="map-pin"></div></div>
+      </div>
+      <a class="btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Thara+Digital+Press%2C+First+Floor%2C+Arul+Jothi+Building%2C+Kamarajar+Silai+Back+Side%2C+Palakarai+Bridge%2C+Swaminatha+Nagar%2C+Anna+Nagar%2C+Kumbakonam%2C+Tamil+Nadu+612001%2C+India" target="_blank" rel="noopener">Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Thara Digital Press, Kumbakonam. All prints, framed with care.</span>
+    <span>Designed by MW Craft</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918344967679" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5c1.5.8 3.2 1.3 5.2 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.3 1 1-3.2-.2-.3c-1-1.5-1.5-3.3-1.5-5.1 0-4.6 3.8-8.4 8.4-8.4 2.2 0 4.3.9 5.9 2.5s2.5 3.7 2.5 5.9c-.1 4.5-3.9 8.1-8.7 8.1z"/></svg>
+</a>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    links.classList.toggle('open');
+    toggle.classList.toggle('open');
+    toggle.textContent = links.classList.contains('open') ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.textContent = '☰';
+  }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i % 3 * 90);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.g-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      items.forEach(it => {
+        if (f === 'all' || it.dataset.c === f) it.classList.add('show');
+        else it.classList.remove('show');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
